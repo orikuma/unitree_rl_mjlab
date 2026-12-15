@@ -104,6 +104,7 @@ FSM:
     policy_dir: config/policy/mimic/g1_standing_posture
     motion_file: config/policy/mimic/g1_standing_posture/params/g1_standing_posture.npz
     time_start: 0.0
+    end_state: StepStoolPrepare
 
   MimicStepStoolUp:
     transitions:
@@ -120,6 +121,7 @@ FSM:
     policy_dir: config/policy/mimic/g1_standing_posture
     motion_file: config/policy/mimic/g1_standing_posture/params/g1_standing_posture.npz
     time_start: 0.0
+    end_state: StepStoolHold
 
   MimicStepStoolDown:
     transitions:
