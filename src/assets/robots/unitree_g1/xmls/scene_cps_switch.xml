@@ -1,0 +1,4 @@
+<mujoco model="g1_cps_switch">
+  <include file="scene_g1_hand_collision.xml"/>
+  <include file="cps_switch.xml"/>
+</mujoco>
