@@ -1,4 +1,6 @@
 """Unitree G1 flat tracking environment configurations."""
+from pathlib import Path
+
 import mujoco
 
 from mjlab.asset_zoo.robots import (
@@ -10,6 +12,11 @@ from mjlab.envs.mdp.actions import JointPositionActionCfg
 from mjlab.managers.observation_manager import ObservationGroupCfg
 from mjlab.sensor import ContactMatch, ContactSensorCfg
 from mjlab.tasks.tracking.mdp import MotionCommandCfg
+
+from mjlab.entity import EntityCfg
+from mjlab.envs.mdp import reset_root_state_uniform
+from mjlab.managers.event_manager import EventTermCfg
+from mjlab.managers.scene_entity_config import SceneEntityCfg
 
 from src.tasks.tracking.tracking_env_cfg import make_tracking_env_cfg
 
@@ -134,3 +141,40 @@ def unitree_g1_step_stool_tracking_env_cfg(
     cfg.events.pop("push_robot", None)
 
     return cfg
+
+def unitree_g1_cps_switch_tracking_env_cfg(
+    has_state_estimation: bool = True,
+    play: bool = False,
+) -> ManagerBasedRlEnvCfg:
+
+    cfg = unitree_g1_flat_tracking_env_cfg(
+        has_state_estimation=has_state_estimation,
+        play=play,
+    )
+
+    cps_switch_xml = (
+        Path(__file__).resolve().parents[4]
+        / "assets/objects/cps_switch/cps_switch.xml"
+    )
+
+    cfg.scene.entities["cps_switch"] = EntityCfg(
+        spec_fn=lambda: mujoco.MjSpec.from_file(
+            str(cps_switch_xml)
+        ),
+        init_state=EntityCfg.InitialStateCfg(
+            pos=(0.0, 0.0, 0.0),
+            rot=(1.0, 0.0, 0.0, 0.0),
+        ),
+    )
+
+    cfg.events["reset_cps_switch"] = EventTermCfg(
+        func=reset_root_state_uniform,
+        mode="reset",
+        params={
+            "asset_cfg": SceneEntityCfg("cps_switch"),
+            "pose_range": {},
+            "velocity_range": {},
+        },
+    )
+
+    return cfg  
