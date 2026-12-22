@@ -143,12 +143,11 @@ def unitree_g1_step_stool_tracking_env_cfg(
     return cfg
 
 def unitree_g1_cps_switch_tracking_env_cfg(
-    has_state_estimation: bool = True,
     play: bool = False,
 ) -> ManagerBasedRlEnvCfg:
 
     cfg = unitree_g1_flat_tracking_env_cfg(
-        has_state_estimation=has_state_estimation,
+        has_state_estimation=False,
         play=play,
     )
 
