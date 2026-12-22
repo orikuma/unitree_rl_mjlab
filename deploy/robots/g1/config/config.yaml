@@ -26,6 +26,15 @@ FSM:
       id: 9
       type: Mimic
 
+    # for cps switch
+    PrepareCpsSwitch:
+      id: 10
+      type: Mimic
+
+    PushCpsSwitchGB:
+      id: 11
+      type: Mimic    
+
   Passive:
     transitions: 
       FixStand: LT + up.on_pressed
@@ -51,7 +60,10 @@ FSM:
       Velocity: RT + A.on_pressed
 
       # for step-stool climbing
-      StepStoolPrepare: RT + Y.on_pressed
+      # StepStoolPrepare: RT + Y.on_pressed
+
+      # for cps switch
+      PushCpsSwitchGB: RT + Y.on_pressed
 
     kp: [
       100,100,100,150,40,40,
@@ -140,3 +152,22 @@ FSM:
     motion_file: config/policy/mimic/g1_step_stool_down_150mm/params/g1_step_stool_down_150mm.npz
     time_start: 0.0
     end_state: StepStoolPrepare
+
+  PrepareCpsSwitch:
+    transitions:
+      Passive: LT + B.on_pressed
+      PushCpsSwitchGB: RT + Y.on_pressed
+
+    policy_dir: config/policy/mimic/g1_standing_posture
+    motion_file: config/policy/mimic/g1_standing_posture/params/g1_standing_posture.npz
+    time_start: 0.0
+    end_state: PrepareCpsSwitch
+
+  PushCpsSwitchGB:
+    transitions:
+      Passive: LT + B.on_pressed
+
+    policy_dir: config/policy/mimic/g1_cps_switch_push_gb
+    motion_file: config/policy/mimic/g1_cps_switch_push_gb/params/g1_cps_switch_push_gb.npz
+    time_start: 0.0
+    end_state: PrepareCpsSwitch
